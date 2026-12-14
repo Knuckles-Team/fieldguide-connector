@@ -8,6 +8,7 @@ from scion_sdk.exceptions import RefusalError
 
 from fieldguide_connector.api_client import (
     GbifOccurrenceApi,
+    GbifProtectedApi,
     GbifSpeciesApi,
     InaturalistApi,
     NcbiApi,
@@ -270,6 +271,39 @@ OPERATIONS = (
         {"json": "x"},
         None,
     ),
+    (
+        GbifProtectedApi,
+        "species_threat_status",
+        "get",
+        "/species/1/iucnRedListCategory",
+        {"key": "1"},
+        {},
+        None,
+    ),
+    (
+        GbifProtectedApi,
+        "species_range",
+        "get",
+        "/occurrence/search",
+        {"taxon_key": "x", "geometry": "x", "limit": "x", "offset": "x"},
+        {"taxonKey": "x", "geometry": "x", "limit": "x", "offset": "x"},
+        None,
+    ),
+    (
+        GbifProtectedApi,
+        "species_survey_window",
+        "get",
+        "/occurrence/search",
+        {"taxon_key": "x", "geometry": "x"},
+        {
+            "taxonKey": "x",
+            "geometry": "x",
+            "facet": "month",
+            "facetLimit": "12",
+            "limit": "0",
+        },
+        None,
+    ),
 )
 
 # (status, refusal code) an error reply maps to
@@ -361,6 +395,7 @@ GUARDED = (
     (RcsbDataApi, "polymer_entity", {"entry_id": "", "entity_id": ""}),
     (RcsbDataApi, "assembly", {"entry_id": "", "assembly_id": ""}),
     (RcsbDataApi, "chemcomp", {"comp_id": ""}),
+    (GbifProtectedApi, "species_threat_status", {"key": ""}),
 )
 
 

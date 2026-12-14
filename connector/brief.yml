@@ -230,6 +230,38 @@ upstreams:
       in GET form, which avoids the body-wrapping gap a POST body would hit.
     query:
     - json
+- prefix: gbif_protected
+  auth: none
+  base_url_env: FIELDGUIDE_GBIF_BASE_URL
+  record:
+    class: ProtectedSpeciesRange
+    parent: Observation
+  operations:
+  - name: species_threat_status
+    method: GET
+    path: /species/{key}/iucnRedListCategory
+    summary: Red List threat category of one GBIF backbone species.
+  - name: species_range
+    method: GET
+    path: /occurrence/search
+    summary: Occurrence records of one taxon inside a WKT geometry (the occurrence range).
+    query:
+    - taxonKey
+    - geometry
+    - limit
+    - offset
+  - name: species_survey_window
+    method: GET
+    path: /occurrence/search
+    summary: Occurrence facets of one taxon; facet=month with limit=0 returns the month histogram (the
+      survey window).
+    query:
+    - taxonKey
+    - geometry
+    fixed:
+      facet: month
+      facetLimit: 12
+      limit: 0
 joins:
 - question: Which fieldguide taxa and observations overlap the flood hazard zones, parcels and ground
     conditions that breakwater, deedline and stratigraph track for a land plan?
@@ -297,3 +329,16 @@ joins:
     range: Region
   shacl: every protected range record names the region it applies to
   uql: SELECT ?s ?r WHERE { ?s a fg:GbifSpecies ; fg:protectedRangeRegion ?r }
+- question: Which protected species ranges and survey windows apply to the wetlands and flood zones that
+    stratigraph and breakwater map?
+  connectors:
+  - stratigraph-connector
+  - breakwater-connector
+  keys: GBIF taxon key and occurrence geometry to wetland polygon and flood zone
+  owl: ProtectedSpeciesRange speciesRangeRegion core:Region
+  properties:
+  - name: speciesRangeRegion
+    domain: ProtectedSpeciesRange
+    range: Region
+  shacl: every protected species range names the region it covers
+  uql: SELECT ?p ?r WHERE { ?p a fg:ProtectedSpeciesRange ; fg:speciesRangeRegion ?r }

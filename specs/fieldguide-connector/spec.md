@@ -97,3 +97,14 @@ The join properties the ontology declares for this question:
 The join properties the ontology declares for this question:
 
 - `:protectedRangeRegion` joins `:GbifSpecies` onto the declared core class `core:Region`.
+
+### CQ-5 Which protected species ranges and survey windows apply to the wetlands and flood zones that stratigraph and breakwater map?
+
+- Join keys: GBIF taxon key and occurrence geometry to wetland polygon and flood zone
+- OWL: ProtectedSpeciesRange speciesRangeRegion core:Region
+- SHACL: every protected species range names the region it covers
+- UQL: SELECT ?p ?r WHERE { ?p a fg:ProtectedSpeciesRange ; fg:speciesRangeRegion ?r }
+
+The join properties the ontology declares for this question:
+
+- `:speciesRangeRegion` joins `:ProtectedSpeciesRange` onto the declared core class `core:Region`.

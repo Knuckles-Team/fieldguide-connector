@@ -4,6 +4,7 @@ from scion_sdk.auth.declare import NoAuth, client_factory
 
 from .api_client import (
     GbifOccurrenceApi,
+    GbifProtectedApi,
     GbifSpeciesApi,
     InaturalistApi,
     NcbiApi,
@@ -65,6 +66,13 @@ _rcsb_search_http = client_factory(
     delegation=True,
 )
 
+_gbif_protected_http = client_factory(
+    url_env="FIELDGUIDE_GBIF_BASE_URL",
+    auth=NoAuth(),
+    tls="gbif_protected",
+    delegation=True,
+)
+
 
 def get_gbif_species_client() -> GbifSpeciesApi:
     """Return the gbif_species client over the SDK-governed HTTP client."""
@@ -99,3 +107,8 @@ def get_rcsb_data_client() -> RcsbDataApi:
 def get_rcsb_search_client() -> RcsbSearchApi:
     """Return the rcsb_search client over the SDK-governed HTTP client."""
     return RcsbSearchApi(_rcsb_search_http())
+
+
+def get_gbif_protected_client() -> GbifProtectedApi:
+    """Return the gbif_protected client over the SDK-governed HTTP client."""
+    return GbifProtectedApi(_gbif_protected_http())

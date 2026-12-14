@@ -43,6 +43,9 @@ The SDK serves one tool per operation, named `<prefix>_<method>`, one prefix per
 | `rcsb_data_assembly` | Structural assembly description |
 | `rcsb_data_chemcomp` | Chemical component (ligand) description |
 | `rcsb_search_search_query` | Structure search; pass the raw RCSB query object as the json query parameter. Verified live in GET form, which avoids the body-wrapping gap a POST body would hi |
+| `gbif_protected_species_threat_status` | Red List threat category of one GBIF backbone species |
+| `gbif_protected_species_range` | Occurrence records of one taxon inside a WKT geometry (the occurrence range) |
+| `gbif_protected_species_survey_window` | Occurrence facets of one taxon; facet=month with limit=0 returns the month histogram (the survey window) |
 
 ## Data sources
 
@@ -57,6 +60,7 @@ Declared in `fieldguide_connector/connector_sources.py` and served as `connector
 | `ncbi_ncbi_record` | `ncbi_esearch` | `NcbiRecord` |
 | `rcsb_data_rcsb_entry` | `rcsb_data_entry_by_id` | `RcsbEntry` |
 | `rcsb_search_rcsb_search_result` | `rcsb_search_search_query` | `RcsbSearchResult` |
+| `gbif_protected_protected_species_range` | `gbif_protected_species_threat_status` | `ProtectedSpeciesRange` |
 
 ## Installation
 
@@ -78,6 +82,7 @@ For HTTP, `fieldguide-connector --transport streamable-http --host 0.0.0.0 --por
 | `FIELDGUIDE_NCBI_BASE_URL` | Endpoint | The ncbi API base URL. |
 | `FIELDGUIDE_RCSB_DATA_BASE_URL` | Endpoint | The rcsb_data API base URL. |
 | `FIELDGUIDE_RCSB_SEARCH_BASE_URL` | Endpoint | The rcsb_search API base URL. |
+| `FIELDGUIDE_GBIF_BASE_URL` | Endpoint | The gbif_protected API base URL. |
 
 Transport, auth, TLS profile, retries and credential rotation are SDK components; see the scion-sdk documentation for the inherited `SCION_*` and `MCP_*` variables.
 

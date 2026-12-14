@@ -52,4 +52,11 @@ LOCATIONS = (
         "rcsb_search_search_query",
         federation_key="id",
     ),
+    DataLocation(
+        "gbif_protected_protected_species_range",
+        ("ProtectedSpeciesRange",),
+        "FIELDGUIDE_GBIF_BASE_URL",
+        "gbif_protected_species_threat_status",
+        federation_key="id",
+    ),
 )

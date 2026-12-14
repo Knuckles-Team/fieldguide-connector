@@ -20,6 +20,7 @@ JOINS = (
     ("describesChemicalEntity", "ChemicalEntityTerm"),
     ("searchHits", "SearchResult"),
     ("protectedRangeRegion", "Region"),
+    ("speciesRangeRegion", "Region"),
 )
 
 

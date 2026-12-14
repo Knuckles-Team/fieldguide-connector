@@ -49,3 +49,8 @@ Read before you change. Ask for approval before any write; delete only after the
 
 ## Rcsb Search
 - `rcsb_search_search_query`: read. Structure search; pass the raw RCSB query object as the json query parameter. Verified live in GET form, which avoids the body-wrapping gap a POST body would hi.
+
+## Gbif Protected
+- `gbif_protected_species_threat_status`: read. Red List threat category of one GBIF backbone species.
+- `gbif_protected_species_range`: read. Occurrence records of one taxon inside a WKT geometry (the occurrence range).
+- `gbif_protected_species_survey_window`: read. Occurrence facets of one taxon; facet=month with limit=0 returns the month histogram (the survey window).

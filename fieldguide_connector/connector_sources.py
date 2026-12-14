@@ -61,4 +61,12 @@ SOURCES = (
         ontology_class="RcsbSearchResult",
         fields={"id": "id"},
     ),
+    source_meta(
+        tool="gbif_protected_species_threat_status",
+        source_id="gbif_protected_protected_species_range",
+        record_type="ProtectedSpeciesRange",
+        id_field="id",
+        ontology_class="ProtectedSpeciesRange",
+        fields={"id": "id"},
+    ),
 )

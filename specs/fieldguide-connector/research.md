@@ -4,18 +4,18 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 ## Grounding
 
-- Entry point: `fieldguide_connector/__init__.py:24` declares the SDK `Connector` over the brief's clients, one prefix per upstream.
+- Entry point: `fieldguide_connector/__init__.py:26` declares the SDK `Connector` over the brief's clients, one prefix per upstream.
 - Caller: each served tool calls `fieldguide_connector/api_client.py:51` (the brief's operations).
 - Guard: `fieldguide_connector/api_client.py:45` refuses an empty id before any request.
-- Client: `fieldguide_connector/auth.py:19` builds the SDK-governed HTTP client of each upstream.
+- Client: `fieldguide_connector/auth.py:20` builds the SDK-governed HTTP client of each upstream.
 - Contract: `fieldguide_connector/connector_contracts.py:9` re-exports the served tuples; the declarations live one module per resource in `fieldguide_connector/contracts/`, each step declaring the refusals its call can produce.
 - Source declaration: `fieldguide_connector/connector_sources.py:7` holds the declared sources.
 - Ontology: `fieldguide_connector/ontology/fieldguide.ttl:10` declares the record classes with their catalog parents and the join properties.
-- Tests: `tests/test_api_client.py:295` binds row `CONN-FIELDGUIDE-CONNECTOR-R001`.
+- Tests: `tests/test_api_client.py:329` binds row `CONN-FIELDGUIDE-CONNECTOR-R001`.
 - Existing rows: `CONN-FIELDGUIDE-CONNECTOR-R001`, `CONN-FIELDGUIDE-CONNECTOR-R002`, `CONN-FIELDGUIDE-CONNECTOR-R003` in [requirements.md](requirements.md).
-- Test of the guard: `tests/test_api_client.py:370` binds row `CONN-FIELDGUIDE-CONNECTOR-R002`.
-- Refusals: `tests/test_api_client.py:346` binds row `CONN-FIELDGUIDE-CONNECTOR-R002` over every contract step.
-- Join test: `tests/test_ontology.py:28` binds row `CONN-FIELDGUIDE-CONNECTOR-R003`.
+- Test of the guard: `tests/test_api_client.py:405` binds row `CONN-FIELDGUIDE-CONNECTOR-R002`.
+- Refusals: `tests/test_api_client.py:380` binds row `CONN-FIELDGUIDE-CONNECTOR-R002` over every contract step.
+- Join test: `tests/test_ontology.py:29` binds row `CONN-FIELDGUIDE-CONNECTOR-R003`.
 - Cross-repo row: `SCION-CONNECTOR-CONTROL-R019.1` (the SDK components the connector builds on).
 
 ## Assumptions

@@ -7,6 +7,14 @@ from .gbif_occurrence_occurrence import (
     GBIF_OCCURRENCE_OCCURRENCE_CONTRACTS,
     GBIF_OCCURRENCE_OCCURRENCE_LINKS,
 )
+from .gbif_protected_occurrence import (
+    GBIF_PROTECTED_OCCURRENCE_CONTRACTS,
+    GBIF_PROTECTED_OCCURRENCE_LINKS,
+)
+from .gbif_protected_species import (
+    GBIF_PROTECTED_SPECIES_CONTRACTS,
+    GBIF_PROTECTED_SPECIES_LINKS,
+)
 from .gbif_species_species import (
     GBIF_SPECIES_SPECIES_CONTRACTS,
     GBIF_SPECIES_SPECIES_LINKS,
@@ -51,6 +59,8 @@ CONTRACTS = (
     *NCBI_ELINK_FCGI_CONTRACTS,
     *RCSB_DATA_REST_CONTRACTS,
     *RCSB_SEARCH_RCSBSEARCH_CONTRACTS,
+    *GBIF_PROTECTED_SPECIES_CONTRACTS,
+    *GBIF_PROTECTED_OCCURRENCE_CONTRACTS,
 )
 LINKS = (
     *GBIF_SPECIES_SPECIES_LINKS,
@@ -67,6 +77,8 @@ LINKS = (
     *NCBI_ELINK_FCGI_LINKS,
     *RCSB_DATA_REST_LINKS,
     *RCSB_SEARCH_RCSBSEARCH_LINKS,
+    *GBIF_PROTECTED_SPECIES_LINKS,
+    *GBIF_PROTECTED_OCCURRENCE_LINKS,
 )
 ROLES = (
     BusinessRole(
@@ -86,6 +98,8 @@ ROLES = (
             "ncbi-elink-fcgi",
             "rcsb_data-rest",
             "rcsb_search-rcsbsearch",
+            "gbif_protected-species",
+            "gbif_protected-occurrence",
         ),
     ),
 )

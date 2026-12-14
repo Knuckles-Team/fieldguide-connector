@@ -24,4 +24,4 @@ this repository copies none of them.
 
 ## Row test entries
 
-- `CONN-FIELDGUIDE-CONNECTOR-R004`: `tests/test_api_client.py::test_protected_species_operations_call_their_endpoints` (planned): each operation calls its endpoint with the taxon key and an empty key refuses NOT_FOUND before any request.
+- `CONN-FIELDGUIDE-CONNECTOR-R004`: `tests/test_protected_species.py::test_threat_status_calls_its_endpoint_with_the_taxon_key`: each operation calls its endpoint with the taxon key and an empty key refuses NOT_FOUND before any request.

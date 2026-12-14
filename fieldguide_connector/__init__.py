@@ -4,6 +4,7 @@ from scion_sdk.connector import Connector
 
 from .api_client import (
     GbifOccurrenceApi,
+    GbifProtectedApi,
     GbifSpeciesApi,
     InaturalistApi,
     NcbiApi,
@@ -13,6 +14,7 @@ from .api_client import (
 )
 from .auth import (
     get_gbif_occurrence_client,
+    get_gbif_protected_client,
     get_gbif_species_client,
     get_inaturalist_client,
     get_ncbi_client,
@@ -51,6 +53,11 @@ connector = Connector(
             "client_cls": RcsbSearchApi,
             "get_client": get_rcsb_search_client,
             "prefix": "rcsb_search",
+        },
+        {
+            "client_cls": GbifProtectedApi,
+            "get_client": get_gbif_protected_client,
+            "prefix": "gbif_protected",
         },
     ),
     instructions="Operate Fieldguide. Read before you change; confirm before you delete.",

@@ -388,3 +388,57 @@ class RcsbSearchApi:
             "/rcsbsearch/v2/query",
             params=_compact({"json": json}),
         )
+
+
+class GbifProtectedApi:
+    """One method per Fieldguide Gbif Protected API operation."""
+
+    def __init__(self, http: Any) -> None:
+        self._http = http
+
+    def species_threat_status(self, key: str) -> dict[str, Any]:
+        """GET /species/{key}/iucnRedListCategory: Red List threat category of one GBIF backbone species."""
+        _require_id(key, "key")
+        return _send(
+            self._http.get,
+            f"/species/{key}/iucnRedListCategory",
+        )
+
+    def species_range(
+        self,
+        taxon_key: str | None = None,
+        geometry: str | None = None,
+        limit: str | None = None,
+        offset: str | None = None,
+    ) -> dict[str, Any]:
+        """GET /occurrence/search: Occurrence records of one taxon inside a WKT geometry (the occurrence range)."""
+        return _send(
+            self._http.get,
+            "/occurrence/search",
+            params=_compact(
+                {
+                    "taxonKey": taxon_key,
+                    "geometry": geometry,
+                    "limit": limit,
+                    "offset": offset,
+                }
+            ),
+        )
+
+    def species_survey_window(
+        self, taxon_key: str | None = None, geometry: str | None = None
+    ) -> dict[str, Any]:
+        """GET /occurrence/search: Occurrence facets of one taxon; facet=month with limit=0 returns the month histogram (the survey window)."""
+        return _send(
+            self._http.get,
+            "/occurrence/search",
+            params=_compact(
+                {
+                    "facet": "month",
+                    "facetLimit": 12,
+                    "limit": 0,
+                    "taxonKey": taxon_key,
+                    "geometry": geometry,
+                }
+            ),
+        )

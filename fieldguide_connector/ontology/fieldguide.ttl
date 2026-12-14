@@ -42,6 +42,11 @@
     rdfs:label "Rcsb Search Result" ;
     rdfs:comment "A rcsb search result record the connector serves." .
 
+:ProtectedSpeciesRange a owl:Class ;
+    rdfs:subClassOf core:Observation, core:Concept ;
+    rdfs:label "Protected Species Range" ;
+    rdfs:comment "A protected species range record the connector serves." .
+
 :observedInRegion a owl:ObjectProperty ;
     rdfs:label "observed in region" ;
     rdfs:comment "Links a gbif occurrence to the region it joins on." ;
@@ -88,4 +93,10 @@
     rdfs:label "protected range region" ;
     rdfs:comment "Links a gbif species to the region it joins on." ;
     rdfs:domain :GbifSpecies ;
+    rdfs:range core:Region .
+
+:speciesRangeRegion a owl:ObjectProperty ;
+    rdfs:label "species range region" ;
+    rdfs:comment "Links a protected species range to the region it joins on." ;
+    rdfs:domain :ProtectedSpeciesRange ;
     rdfs:range core:Region .
