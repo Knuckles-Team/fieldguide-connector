@@ -1,0 +1,299 @@
+name: fieldguide
+summary: 'Biodiversity and molecular biology reference: GBIF backbone taxa and occurrences, iNaturalist
+  observations and taxa, UniProt protein entries, NCBI sequence records and RCSB structure entries; carries
+  protected species ranges through the GBIF-hosted IUCN Red List data. Read-only, keyless.'
+description: Reads biodiversity and molecular biology reference data from GBIF, iNaturalist, UniProt,
+  NCBI and RCSB.
+kind: rest
+upstreams:
+- prefix: gbif_species
+  auth: none
+  base_url_env: FIELDGUIDE_GBIF_BASE_URL
+  record:
+    class: GbifSpecies
+    parent: Taxon
+  operations:
+  - name: species_search
+    method: GET
+    path: /species
+    summary: Search the GBIF backbone by name or query.
+    query:
+    - query
+    - limit
+    - offset
+  - name: species_by_key
+    method: GET
+    path: /species/{key}
+    summary: Fetch one GBIF backbone species by usage key.
+  - name: species_match
+    method: GET
+    path: /species/match
+    summary: Match a scientific name against the GBIF backbone.
+    query:
+    - name
+    - verbose
+- prefix: gbif_occurrence
+  auth: none
+  base_url_env: FIELDGUIDE_GBIF_BASE_URL
+  record:
+    class: GbifOccurrence
+    parent: Observation
+  operations:
+  - name: occurrence_search
+    method: GET
+    path: /occurrence/search
+    summary: Search GBIF occurrence records.
+    query:
+    - limit
+    - offset
+- prefix: inaturalist
+  auth: none
+  base_url_env: FIELDGUIDE_INAT_BASE_URL
+  record:
+    class: InaturalistObservation
+    parent: Observation
+  operations:
+  - name: observations_search
+    method: GET
+    path: /observations
+    summary: Search iNaturalist observations.
+    query:
+    - taxon_id
+    - lat
+    - lng
+    - radius
+    - per_page
+    - page
+    - quality_grade
+    - q
+  - name: observation_by_id
+    method: GET
+    path: /observations/{id}
+    summary: Fetch one observation by id.
+  - name: observation_species_counts
+    method: GET
+    path: /observations/species_counts
+    summary: Species counts under observation filters.
+    query:
+    - taxon_id
+    - lat
+    - lng
+    - radius
+    - per_page
+    - page
+  - name: taxon_search
+    method: GET
+    path: /taxa
+    summary: Search iNaturalist taxa.
+    query:
+    - q
+    - per_page
+    - page
+    - rank
+  - name: taxon_by_id
+    method: GET
+    path: /taxa/{id}
+    summary: Fetch one taxon by id.
+  - name: controlled_terms
+    method: GET
+    path: /controlled_terms
+    summary: List iNaturalist controlled terms.
+  - name: terms_for_taxon
+    method: GET
+    path: /controlled_terms/for_taxon
+    summary: Controlled terms for one taxon.
+    query:
+    - taxon_id
+  - name: places_nearby
+    method: GET
+    path: /places/nearby
+    summary: Nearby iNaturalist places.
+    query:
+    - lat
+    - lng
+    - name
+  - name: place_by_id
+    method: GET
+    path: /places/{id}
+    summary: iNaturalist place details.
+  - name: project_search
+    method: GET
+    path: /projects
+    summary: Search iNaturalist projects.
+    query:
+    - q
+    - per_page
+    - page
+  - name: project_by_id
+    method: GET
+    path: /projects/{id}
+    summary: iNaturalist project details.
+- prefix: uniprot
+  auth: none
+  base_url_env: FIELDGUIDE_UNIPROT_BASE_URL
+  record:
+    class: UniprotEntry
+    parent: ScientificEntity
+  operations:
+  - name: uniprotkb_search
+    method: GET
+    path: /uniprotkb/search
+    summary: Search UniProtKB.
+    query:
+    - query
+    - size
+    - cursor
+  - name: uniprotkb_by_accession
+    method: GET
+    path: /uniprotkb/{accession}
+    summary: Fetch one UniProtKB entry.
+  - name: uniprotkb_stream
+    method: GET
+    path: /uniprotkb/stream
+    summary: Stream entries matching a query.
+    query:
+    - query
+    - format
+- prefix: ncbi
+  auth: none
+  base_url_env: FIELDGUIDE_NCBI_BASE_URL
+  record:
+    class: NcbiRecord
+    parent: ScientificEntity
+  operations:
+  - name: esearch
+    method: GET
+    path: /esearch.fcgi
+    summary: Search an NCBI database.
+    query:
+    - db
+    - term
+    - retmax
+  - name: esummary
+    method: GET
+    path: /esummary.fcgi
+    summary: Summaries for NCBI unique identifiers.
+    query:
+    - db
+    - id
+  - name: efetch
+    method: GET
+    path: /efetch.fcgi
+    summary: Fetch records from an NCBI database.
+    query:
+    - db
+    - id
+    - rettype
+    - retmode
+  - name: elink
+    method: GET
+    path: /elink.fcgi
+    summary: Link records between two NCBI databases.
+    query:
+    - dbfrom
+    - db
+    - id
+- prefix: rcsb_data
+  auth: none
+  base_url_env: FIELDGUIDE_RCSB_DATA_BASE_URL
+  record:
+    class: RcsbEntry
+    parent: ScientificEntity
+  operations:
+  - name: entry_by_id
+    method: GET
+    path: /rest/v1/core/entry/{entry_id}
+    summary: Structure entry metadata by PDB id.
+  - name: polymer_entity
+    method: GET
+    path: /rest/v1/core/polymer_entity/{entry_id}/{entity_id}
+    summary: Polymer entity description.
+  - name: assembly
+    method: GET
+    path: /rest/v1/core/assembly/{entry_id}/{assembly_id}
+    summary: Structural assembly description.
+  - name: chemcomp
+    method: GET
+    path: /rest/v1/core/chemcomp/{comp_id}
+    summary: Chemical component (ligand) description.
+- prefix: rcsb_search
+  auth: none
+  base_url_env: FIELDGUIDE_RCSB_SEARCH_BASE_URL
+  record:
+    class: RcsbSearchResult
+    parent: SearchResult
+  operations:
+  - name: search_query
+    method: GET
+    path: /rcsbsearch/v2/query
+    summary: Structure search; pass the raw RCSB query object as the json query parameter. Verified live
+      in GET form, which avoids the body-wrapping gap a POST body would hit.
+    query:
+    - json
+joins:
+- question: Which fieldguide taxa and observations overlap the flood hazard zones, parcels and ground
+    conditions that breakwater, deedline and stratigraph track for a land plan?
+  connectors:
+  - breakwater-connector
+  - deedline-connector
+  - stratigraph-connector
+  keys: occurrence lat/lng and GBIF key to parcel geometry; taxon key to range polygon
+  owl: GbifOccurrence observedInRegion core:Region; InaturalistObservation observedAtPlace core:Place;
+    GbifSpecies taxonRangeRegion core:Region
+  properties:
+  - name: observedInRegion
+    domain: GbifOccurrence
+    range: Region
+  - name: observedAtPlace
+    domain: InaturalistObservation
+    range: Place
+  - name: taxonRangeRegion
+    domain: GbifSpecies
+    range: Region
+  shacl: every occurrence carries a place or region; every species range names a region
+  uql: SELECT ?occ ?region WHERE { ?occ a fg:GbifOccurrence ; fg:observedInRegion ?region }
+- question: Which fieldguide proteins and sequences are the molecular biology behind the compounds periodica
+    catalogs, resolved through concordance identities?
+  connectors:
+  - periodica-connector
+  - concordance-connector
+  keys: UniProt accession and NCBI UID to ChEMBL target; concordance QID cross-refs
+  owl: UniprotEntry taxonOrigin core:Taxon; NcbiRecord referencesTaxon core:Taxon
+  properties:
+  - name: taxonOrigin
+    domain: UniprotEntry
+    range: Taxon
+  - name: referencesTaxon
+    domain: NcbiRecord
+    range: Taxon
+  shacl: every protein entry names its source taxon; every NCBI record resolves to a taxon or entity
+  uql: SELECT ?p ?t WHERE { ?p a fg:UniprotEntry ; fg:taxonOrigin ?t }
+- question: Which RCSB structures correspond to the chemical entities periodica catalogs and concordance
+    identifies?
+  connectors:
+  - periodica-connector
+  - concordance-connector
+  keys: PDB entry id and chemcomp id to InChIKey and CAS via concordance
+  owl: RcsbEntry describesChemicalEntity core:ChemicalEntityTerm; RcsbSearchResult searchHits core:SearchResult
+  properties:
+  - name: describesChemicalEntity
+    domain: RcsbEntry
+    range: ChemicalEntityTerm
+  - name: searchHits
+    domain: RcsbSearchResult
+    range: SearchResult
+  shacl: every structure entry links at least one chemical entity term
+  uql: SELECT ?e ?c WHERE { ?e a fg:RcsbEntry ; fg:describesChemicalEntity ?c }
+- question: Where do protected species ranges (GBIF-hosted IUCN data) intersect the wetlands, soils and
+    communities that stratigraph and townsquare map?
+  connectors:
+  - stratigraph-connector
+  - townsquare-connector
+  keys: GBIF dataset and taxon key to wetland polygon and community geography
+  owl: GbifSpecies protectedRangeRegion core:Region
+  properties:
+  - name: protectedRangeRegion
+    domain: GbifSpecies
+    range: Region
+  shacl: every protected range record names the region it applies to
+  uql: SELECT ?s ?r WHERE { ?s a fg:GbifSpecies ; fg:protectedRangeRegion ?r }
