@@ -43,6 +43,7 @@
   "pytest.ini",
   "specs/README.md",
   "specs/fieldguide-connector/checklists/requirements.md",
+  "specs/fieldguide-connector/data-model.md",
   "specs/fieldguide-connector/plan.md",
   "specs/fieldguide-connector/quickstart.md",
   "specs/fieldguide-connector/requirements.md",
