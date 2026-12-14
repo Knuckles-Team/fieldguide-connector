@@ -1,0 +1,91 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/fieldguide#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Fieldguide classes. Every class extends the parents the declared catalog of the
+# pinned medulla release holds, through rdfs:subClassOf. The pack never imports
+# the parent ontology. The join properties carry the fleet joins the spec states.
+
+:GbifSpecies a owl:Class ;
+    rdfs:subClassOf core:Taxon, core:Concept ;
+    rdfs:label "Gbif Species" ;
+    rdfs:comment "A gbif species record the connector serves." .
+
+:GbifOccurrence a owl:Class ;
+    rdfs:subClassOf core:Observation, core:Concept ;
+    rdfs:label "Gbif Occurrence" ;
+    rdfs:comment "A gbif occurrence record the connector serves." .
+
+:InaturalistObservation a owl:Class ;
+    rdfs:subClassOf core:Observation, core:Concept ;
+    rdfs:label "Inaturalist Observation" ;
+    rdfs:comment "A inaturalist observation record the connector serves." .
+
+:UniprotEntry a owl:Class ;
+    rdfs:subClassOf core:ScientificEntity, core:Concept ;
+    rdfs:label "Uniprot Entry" ;
+    rdfs:comment "A uniprot entry record the connector serves." .
+
+:NcbiRecord a owl:Class ;
+    rdfs:subClassOf core:ScientificEntity, core:Concept ;
+    rdfs:label "Ncbi Record" ;
+    rdfs:comment "A ncbi record record the connector serves." .
+
+:RcsbEntry a owl:Class ;
+    rdfs:subClassOf core:ScientificEntity, core:Concept ;
+    rdfs:label "Rcsb Entry" ;
+    rdfs:comment "A rcsb entry record the connector serves." .
+
+:RcsbSearchResult a owl:Class ;
+    rdfs:subClassOf core:SearchResult, core:Concept ;
+    rdfs:label "Rcsb Search Result" ;
+    rdfs:comment "A rcsb search result record the connector serves." .
+
+:observedInRegion a owl:ObjectProperty ;
+    rdfs:label "observed in region" ;
+    rdfs:comment "Links a gbif occurrence to the region it joins on." ;
+    rdfs:domain :GbifOccurrence ;
+    rdfs:range core:Region .
+
+:observedAtPlace a owl:ObjectProperty ;
+    rdfs:label "observed at place" ;
+    rdfs:comment "Links a inaturalist observation to the place it joins on." ;
+    rdfs:domain :InaturalistObservation ;
+    rdfs:range core:Place .
+
+:taxonRangeRegion a owl:ObjectProperty ;
+    rdfs:label "taxon range region" ;
+    rdfs:comment "Links a gbif species to the region it joins on." ;
+    rdfs:domain :GbifSpecies ;
+    rdfs:range core:Region .
+
+:taxonOrigin a owl:ObjectProperty ;
+    rdfs:label "taxon origin" ;
+    rdfs:comment "Links a uniprot entry to the taxon it joins on." ;
+    rdfs:domain :UniprotEntry ;
+    rdfs:range core:Taxon .
+
+:referencesTaxon a owl:ObjectProperty ;
+    rdfs:label "references taxon" ;
+    rdfs:comment "Links a ncbi record to the taxon it joins on." ;
+    rdfs:domain :NcbiRecord ;
+    rdfs:range core:Taxon .
+
+:describesChemicalEntity a owl:ObjectProperty ;
+    rdfs:label "describes chemical entity" ;
+    rdfs:comment "Links a rcsb entry to the chemicalentityterm it joins on." ;
+    rdfs:domain :RcsbEntry ;
+    rdfs:range core:ChemicalEntityTerm .
+
+:searchHits a owl:ObjectProperty ;
+    rdfs:label "search hits" ;
+    rdfs:comment "Links a rcsb search result to the searchresult it joins on." ;
+    rdfs:domain :RcsbSearchResult ;
+    rdfs:range core:SearchResult .
+
+:protectedRangeRegion a owl:ObjectProperty ;
+    rdfs:label "protected range region" ;
+    rdfs:comment "Links a gbif species to the region it joins on." ;
+    rdfs:domain :GbifSpecies ;
+    rdfs:range core:Region .
