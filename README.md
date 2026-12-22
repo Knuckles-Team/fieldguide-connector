@@ -1,7 +1,5 @@
 # fieldguide-connector
 
-![PyPI - Version](https://img.shields.io/pypi/v/fieldguide-connector)
-![PyPI - License](https://img.shields.io/pypi/l/fieldguide-connector)
 ![GitHub last commit](https://img.shields.io/github/last-commit/Knuckles-Team/fieldguide-connector)
 
 > MCP connector for Fieldguide.
@@ -64,8 +62,10 @@ Declared in `fieldguide_connector/connector_sources.py` and served as `connector
 
 ## Installation
 
+The connector is not on a package index yet, so install it from the repository.
+
 ```bash
-pip install fieldguide-connector
+pip install "fieldguide-connector @ git+https://github.com/Knuckles-Team/fieldguide-connector"
 fieldguide-connector --transport stdio
 ```
 
